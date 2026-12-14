@@ -1,0 +1,27 @@
+.home-layout {
+  background: url(./assets/home-background.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100%;
+}
+
+.home-layout .navbar,
+.home-layout .footer {
+  opacity: 0.85;
+}
+
+.home-layout .main-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  justify-content: start;
+  font-size: 3rem;
+  color: #ffffff;
+  font-weight: 1000;
+}
+
+.home-text {
+  grid-column: 1/2;
+  grid-row: 3/4;
+}

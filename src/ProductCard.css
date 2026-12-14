@@ -1,0 +1,39 @@
+.product-card {
+  width: 16vw;
+  border: 1px solid lightgray;
+  border-radius: 10px;
+  padding: 1rem;
+  background-color: white;
+}
+
+.product-card .product-data {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.15rem;
+}
+
+.product-image {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.product-image img {
+  width: 150px;
+  height: 150px;
+}
+
+.product-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1rem;
+}
+
+.product-actions {
+  margin-top: 1rem;
+}
+
+.product-add {
+  width: 20%;
+  margin-right: 1rem;
+}
