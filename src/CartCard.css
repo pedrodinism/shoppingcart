@@ -1,0 +1,19 @@
+.cart-card {
+  background: #ffffff;
+  border: 1px solid lightgray;
+  padding: 2rem 1rem;
+  border-radius: 1rem;
+}
+
+.cart-line {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cart-total {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+}

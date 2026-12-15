@@ -1,15 +1,10 @@
 import "./ProductCard.css";
+import { QuantityHandler } from "./QuantityHandler";
 import { useCart } from "./context/CartContext";
-import { useState } from "react";
 
 export function ProductCard({ product }) {
-  const { addToCart } = useCart();
-  const [quantity, setQuantity] = useState(1);
-
-  function handleChange(e) {
-    const count = Number(e.target.value);
-    setQuantity(count);
-  }
+  const { addToCart, cart } = useCart();
+  const cartItem = cart.find((e) => e.id === product.id);
 
   return (
     <div className="product-card">
@@ -26,15 +21,22 @@ export function ProductCard({ product }) {
         </div>
       </div>
       <div className="product-actions">
-        <input
-          className="product-add"
-          type="number"
-          value={quantity}
-          onChange={handleChange}
-        />
-        <button onClick={() => addToCart({ id: product.id, count: quantity })}>
-          Add to cart
-        </button>
+        {cartItem ? (
+          <QuantityHandler productId={product.id}></QuantityHandler>
+        ) : (
+          <button
+            onClick={() =>
+              addToCart({
+                id: product.id,
+                title: product.title,
+                price: product.price,
+                count: 1,
+              })
+            }
+          >
+            Add to cart
+          </button>
+        )}
       </div>
     </div>
   );

@@ -1,3 +1,10 @@
+import { CartCard } from "./CartCard";
+
 export function Cart() {
-  return <p>This the the cart page</p>;
+  return (
+    <>
+      <h1>Cart</h1>
+      <CartCard></CartCard>
+    </>
+  );
 }

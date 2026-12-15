@@ -1,0 +1,10 @@
+.quantity-handler {
+  border: 1px solid lightgray;
+  display: flex;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.quantity-handler div {
+  padding: 0.5rem 0.5rem;
+}
