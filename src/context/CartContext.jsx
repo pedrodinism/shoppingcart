@@ -1,6 +1,6 @@
 import { createContext, useContext, useState } from "react";
 
-const CartContext = createContext();
+const CartContext = createContext(null);
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useState([]);
@@ -24,38 +24,25 @@ export function CartProvider({ children }) {
     return cart.reduce((prev, curr) => prev + curr.count, 0);
   }
 
-  function changeQuantity(productId, isDecrease) {
-    const product = cart.find((element) => element.id === productId);
+  function removeFromCart(id) {
+    setCart((prev) => prev.filter((element) => element.id !== id));
+  }
 
-    if (!product) {
-      throw Error("Product not found in CartContext: changeQuantity");
-    }
-    // there are 3 options, increase quantity by one, decrease by one and remove the product
-    if (product.count === 1 && isDecrease) {
-      setCart((prev) => prev.filter((element) => element.id != productId));
-      return;
-    }
+  function changeQuantity(productId, amount) {
+    setCart((currCart) => {
+      return currCart.flatMap((product) => {
+        if (product.id !== productId) return [product];
+        const newCount = product.count + amount;
 
-    if (!isDecrease || (isDecrease && product.count > 1)) {
-      let value = 0;
-      if (isDecrease) {
-        value = -1;
-      } else {
-        value = 1;
-      }
-      setCart((prev) =>
-        prev.map((e) =>
-          e.id === productId ? { ...e, count: e.count + value } : e,
-        ),
-      );
-      return;
-    }
-    throw Error("Scenario not defined in CartContext: changeQuantity");
+        if (newCount <= 0) return [];
+        return [{ ...product, count: newCount }];
+      });
+    });
   }
 
   return (
     <CartContext.Provider
-      value={{ cart, setCart, addToCart, getCount, changeQuantity }}
+      value={{ cart, addToCart, getCount, changeQuantity, removeFromCart }}
     >
       {children}
     </CartContext.Provider>
@@ -63,5 +50,9 @@ export function CartProvider({ children }) {
 }
 
 export function useCart() {
+  const context = useContext(CartContext);
+  if (!context) {
+    throw new Error("useCart must be used within a CartProvider");
+  }
   return useContext(CartContext);
 }

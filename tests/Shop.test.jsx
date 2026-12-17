@@ -37,7 +37,7 @@ describe("Shop component renders", () => {
     expect(await screen.findByText("No items in the shop")).toBeInTheDocument();
   });
 
-  it("adds a product to the cart and displays the quantity control", async () => {
+  it("the button add to the cart appears", async () => {
     renderApp();
 
     const button = await screen.findByRole("button", { name: /add to cart/i });

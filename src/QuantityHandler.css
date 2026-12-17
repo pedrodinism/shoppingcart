@@ -2,7 +2,6 @@
   border: 1px solid lightgray;
   display: flex;
   width: fit-content;
-  cursor: pointer;
   align-items: center;
   min-width: 100px;
   justify-content: space-around;
@@ -10,10 +9,6 @@
 
 .quantity-handler.full-width {
   width: 100%;
-}
-
-.quantity-handler div {
-  padding: 0.5rem 0.5rem;
 }
 
 .quantity-handler button {

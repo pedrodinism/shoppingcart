@@ -1,5 +1,4 @@
 .product-card {
-  width: 16vw;
   border: 1px solid lightgray;
   border-radius: 10px;
   padding: 1rem;
@@ -20,6 +19,7 @@
 .product-image img {
   width: 150px;
   height: 150px;
+  object-fit: contain;
 }
 
 .product-title {
