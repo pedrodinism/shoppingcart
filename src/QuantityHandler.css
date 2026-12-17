@@ -3,8 +3,14 @@
   display: flex;
   width: fit-content;
   cursor: pointer;
+  align-items: center;
 }
 
 .quantity-handler div {
   padding: 0.5rem 0.5rem;
+}
+
+.quantity-handler button {
+  background: inherit;
+  color: black;
 }

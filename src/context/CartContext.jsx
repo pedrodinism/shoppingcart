@@ -28,7 +28,7 @@ export function CartProvider({ children }) {
     const product = cart.find((element) => element.id === productId);
 
     if (!product) {
-      return;
+      throw Error("Product not found in CartContext: changeQuantity");
     }
     // there are 3 options, increase quantity by one, decrease by one and remove the product
     if (product.count === 1 && isDecrease) {
@@ -50,6 +50,7 @@ export function CartProvider({ children }) {
       );
       return;
     }
+    throw Error("Scenario not defined in CartContext: changeQuantity");
   }
 
   return (

@@ -30,6 +30,10 @@ export function Shop() {
     return <p>Loading...</p>;
   }
 
+  if (products.length === 0) {
+    return <p>No items in the shop</p>;
+  }
+
   return (
     <div className="product-list">
       {products.map((product) => (

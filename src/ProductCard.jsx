@@ -7,7 +7,7 @@ export function ProductCard({ product }) {
   const cartItem = cart.find((e) => e.id === product.id);
 
   return (
-    <div className="product-card">
+    <article className="product-card">
       <div className="product-image">
         <img src={product.image} alt={product.title} />
       </div>
@@ -38,6 +38,6 @@ export function ProductCard({ product }) {
           </button>
         )}
       </div>
-    </div>
+    </article>
   );
 }

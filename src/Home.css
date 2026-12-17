@@ -15,13 +15,13 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   grid-template-rows: 1fr 1fr 1fr;
-  justify-content: start;
-  font-size: 3rem;
   color: #ffffff;
   font-weight: 1000;
 }
 
 .home-text {
+  display: flex;
+  align-items: end;
   grid-column: 1/2;
   grid-row: 3/4;
 }

@@ -15,11 +15,15 @@ export function CartCard() {
         return (
           <div key={product.id} className="cart-line">
             <QuantityHandler productId={product.id}></QuantityHandler>
-            {product.title} = {totalPrice}€
+            <output aria-label="product details">
+              {product.title} = {totalPrice}€
+            </output>
           </div>
         );
       })}
-      <div className="cart-total">Total: {totalPrice.toFixed(2)}€</div>
+      <output aria-label="total costs" className="cart-total">
+        Total: {totalPrice.toFixed(2)}€
+      </output>
     </div>
   );
 }

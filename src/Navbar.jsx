@@ -17,7 +17,7 @@ export function Navbar() {
             <Link to="/shop">Shop</Link>
           </li>
           <li>
-            <Link to="/cart">
+            <Link to="/cart" aria-label="link to cart">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
