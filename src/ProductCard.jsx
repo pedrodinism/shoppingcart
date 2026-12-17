@@ -22,7 +22,10 @@ export function ProductCard({ product }) {
       </div>
       <div className="product-actions">
         {cartItem ? (
-          <QuantityHandler productId={product.id}></QuantityHandler>
+          <QuantityHandler
+            productId={product.id}
+            classExtension="full-width"
+          ></QuantityHandler>
         ) : (
           <button
             onClick={() =>

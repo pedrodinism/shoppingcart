@@ -1,11 +1,11 @@
 import { useCart } from "./context/CartContext";
 import "./QuantityHandler.css";
 
-export function QuantityHandler({ productId }) {
+export function QuantityHandler({ productId, classExtension }) {
   const { cart, changeQuantity } = useCart();
   const product = cart.find((element) => element.id === productId);
   return (
-    <div className="quantity-handler">
+    <div className={`quantity-handler ${classExtension}`}>
       <button
         aria-label="decrease quantity"
         onClick={() => changeQuantity(productId, true)}
