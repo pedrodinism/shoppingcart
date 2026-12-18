@@ -1,16 +1,10 @@
-# React + Vite
+ABOUT
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This project simulates an online shop.
 
-Currently, two official plugins are available:
+It has a home screen, a shop screen where the users can add products to the cart and change the quantity.
+After a product is added to the cart, the quantity will appear in the top bar and clicking on the cart icon will lead users to the cart screen where the total price is calculated
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+TESTS
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The project contains automated ui tests that go through the entire flow, checking the products in the shop screen, adding them to the cart, removing them and checking if the total is correctly calculated.
