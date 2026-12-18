@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from "react-router";
+import { useLocation } from "react-router";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 import "./Layout.css";

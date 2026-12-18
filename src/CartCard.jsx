@@ -15,12 +15,12 @@ export function CartCard() {
   return (
     <div className="cart-card">
       {cart.map((product) => {
-        const totalPrice = product.price * product.count;
+        const productTotal = product.price * product.count;
         return (
           <div key={product.id} className="cart-line">
             <QuantityHandler productId={product.id}></QuantityHandler>
             <output aria-label="product details">
-              {product.title} = {totalPrice}€
+              {product.title} = {productTotal}€
             </output>
           </div>
         );

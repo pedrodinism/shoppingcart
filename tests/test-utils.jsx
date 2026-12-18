@@ -1,5 +1,4 @@
 import { CartProvider } from "../src/context/CartContext";
-import { Shop } from "../src/Shop";
 import { vi } from "vitest";
 import { getAllProducts } from "../src/FakeStoreApi";
 import { render } from "@testing-library/react";

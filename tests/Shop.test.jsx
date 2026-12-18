@@ -53,10 +53,6 @@ describe("Shop component renders", () => {
 
     await user.click(button);
 
-    const decreaseQntBtn = await screen.findByRole("button", {
-      name: /decrease quantity/i,
-    });
-
     const increaseQntBtn = await screen.findByRole("button", {
       name: /increase quantity/i,
     });
@@ -65,11 +61,19 @@ describe("Shop component renders", () => {
 
     expect(screen.getByLabelText("Product quantity")).toHaveTextContent("2");
 
+    const decreaseQntBtn = await screen.findByRole("button", {
+      name: /decrease quantity/i,
+    });
+
     await user.click(decreaseQntBtn);
 
     expect(screen.getByLabelText("Product quantity")).toHaveTextContent("1");
 
-    await user.click(decreaseQntBtn);
+    const removeProductBtn = await screen.findByRole("button", {
+      name: /remove from cart/i,
+    });
+
+    await user.click(removeProductBtn);
 
     expect(
       screen.queryByRole("button", { name: /add to cart/i }),

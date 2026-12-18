@@ -9,7 +9,7 @@ export function QuantityHandler({ productId, classExtension = "" }) {
     <div className={`quantity-handler ${classExtension}`}>
       {product.count === 1 ? (
         <button
-          aria-label="remove form cart"
+          aria-label="remove from cart"
           onClick={() => removeFromCart(productId)}
         >
           <TrashIcon />
