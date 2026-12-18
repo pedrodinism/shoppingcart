@@ -3,11 +3,15 @@ import { QuantityHandler } from "./QuantityHandler";
 import "./CartCard.css";
 
 export function CartCard() {
-  const { cart } = useCart();
+  const { cart, getCount } = useCart();
+  const itemCount = getCount();
   const totalPrice = cart.reduce(
     (acc, curr) => acc + curr.price * curr.count,
     0,
   );
+  if (itemCount === 0) {
+    return <p>The products added to your cart will appear here.</p>;
+  }
   return (
     <div className="cart-card">
       {cart.map((product) => {
